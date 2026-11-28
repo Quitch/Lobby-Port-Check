@@ -14,6 +14,7 @@ session (**Call for Reinforcements**) it sits in the lobby panel between **Title
 | ✔ Port 20545 open                                    | Players on the internet can reach your server.                      |
 | ✖ Port 20545 closed: players may not be able to join | Your router or firewall blocks the port. Forward it, or use Steam.  |
 | ? Port 20545 status unknown                          | The check failed. It does not say anything about the port.          |
+| ? IPv6 connection: port 20545 not checked            | The check used IPv6 and cannot test the IPv4 port that players use. |
 | ⋯ Checking port 20545                                | The check is running.                                               |
 | — Private: port not checked                          | Nobody else can join a private lobby, so there is nothing to check. |
 | — Steam networking: no open port needed              | Steam carries the connection, so no port has to be open.            |
@@ -23,6 +24,11 @@ change it from Private to Friends or Public. A Galactic War co-op lobby opens as
 so it checks straight away. Changing between Friends and Public does not
 check again. Only the host sees the indicator, and only for a server running on their own
 computer.
+
+ifconfig.co asks for no more than one check a minute, so within a minute of the last
+check the mod shows that result again instead of checking. If you change your router or
+firewall with the lobby open, wait a minute, then set the lobby to Private and back to
+check again.
 
 ## Privacy
 
