@@ -210,19 +210,19 @@ was checked again on 2026-11-27 (CEF, build 124739).
   glyph (U+E000), and a canvas render in the lobby draws all five glyphs. This is not
   checked on CEF. The words still carry each state if an engine loses the fallback.
 
-## Tooling and the Chrome 40 constraint
+## Tooling and the Chromium 150 constraint
 
-PA renders its UI with CEF (Chromium 150) by default since build 124720, but Coherent UI
-on Chrome 40 is still selectable, and a parse error there takes out the whole script. So
-shipped JS is ES5 plus the few later features Chrome 40 has.
+PA renders its UI with CEF (Chromium 150), and a parse error takes out the whole script.
 
-- In `eslint.config.mjs`, `ecmaVersion` is a parser setting, not a claim about PA.
-  `es-x/restrict-to-es5` bans everything post-ES5, and a whitelist turns back on only
-  what Chrome 40 shipped. The inversion is deliberate: a feature missing from the list is
-  unavailable.
-- `stylelint.config.mjs` and `.browserslistrc` check CSS against `chrome 40`: the
+- `eslint.config.mjs` bans everything after ES2026, the newest edition Chromium 150 runs
+  in full, with es-x's `no-new-in-esnext` rules, and `ecmaVersion: 2026` makes newer
+  syntax a parse error. It also bans a top-level `let`, `const` or `class`: every script
+  in a scene shares one global scope, so a name another script also declares is a
+  SyntaxError.
+- `stylelint.config.mjs` and `.browserslistrc` check CSS against `chrome 150`: the
   `stylelint-no-unsupported-browser-features` plugin checks each declaration, and
-  hand-written lists cover at-rules, selectors and notation.
+  hand-written lists ban the few features that never shipped in Blink. The CSS was
+  written for Chrome 40, so the notation rules that would rewrite it stay relaxed.
 - The `port_check.js` files and `local_host.js` are engine and DOM wiring that Node cannot load, so
   Sonar excludes them from coverage. The logic they call is in `port_check_core.js`,
   which the tests measure against an 80% line floor.
