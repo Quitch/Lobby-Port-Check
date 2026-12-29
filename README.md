@@ -41,6 +41,7 @@ it is safe to stream the lobby.
 
 - Planetary Annihilation: TITANS or Classic
 - Community Mods
+- Mod Changelogs, installed with this mod by Community Mods
 
 ## Licence
 

@@ -30,5 +30,6 @@
       "coui://ui/mods/com.pa.quitch.lobbyportcheck/shared/port_check.css"
     ]
   },
-  "github": "https://github.com/Quitch/Lobby-Port-Check"
+  "github": "https://github.com/Quitch/Lobby-Port-Check",
+  "dependencies": ["com.pa.quitch.mod-changelogs"]
 }
