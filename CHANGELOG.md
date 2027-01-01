@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Requires Mod Changelogs, which Community Mods installs with this mod
+
 ## v1.2.0 - 2026-11-28
 
 - Checks the port no more than once a minute, and shows the last result again within that minute
