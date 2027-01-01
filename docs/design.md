@@ -215,7 +215,7 @@ was checked again on 2026-11-27 (CEF, build 124739).
 PA renders its UI with CEF (Chromium 150), and a parse error takes out the whole script.
 
 - `eslint.config.mjs` bans everything after ES2026, the newest edition Chromium 150 runs
-  in full, with es-x's `no-new-in-esnext` rules, and `ecmaVersion: 2026` makes newer
+  in full, with `eslint-plugin-es-x`, and `ecmaVersion: 2026` makes newer
   syntax a parse error. It also bans a top-level `let`, `const` or `class`: every script
   in a scene shares one global scope, so a name another script also declares is a
   SyntaxError.
