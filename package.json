@@ -16,10 +16,10 @@
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"ui/**/port_check_core.js\" --test-coverage-lines=80 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.5",
-    "eslint": "^9.39.5",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-es-x": "^9.7.0",
+    "eslint-plugin-es-x": "^10.1.0",
     "globals": "^17.14.0",
     "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.10.1",
